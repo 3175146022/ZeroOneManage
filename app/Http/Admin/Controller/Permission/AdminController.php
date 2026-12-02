@@ -8,20 +8,16 @@ use App\Http\Admin\AbstractController;
 use App\Http\Admin\Request\AdminRequest;
 use App\Http\Admin\Service\Permission\AdminService;
 use App\Http\Admin\Service\Permission\RuleService;
-use App\Http\Common\ApiDocumentation;
 use App\Http\Common\Result;
 use Exception;
 use Hyperf\Collection\Arr;
-use Hyperf\Swagger\Annotation\HyperfServer;
 use Hyperf\Validation\Annotation\Scene;
-use OpenApi\Attributes as OA;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\NotFoundExceptionInterface;
 
 /**
  * 管理员控制器
  */
-#[HyperfServer('http')]
 final class AdminController extends AbstractController
 {
     public function __construct(
@@ -35,48 +31,27 @@ final class AdminController extends AbstractController
      * @return Result
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     * @api      {get} /admin/permission/admin/index [ZeroOne API > 权限管理 > 管理员] 分页查询管理员
+     * @apiName  listAdmins
+     * @apiGroup ZeroOne API > 权限管理 > 管理员
+     * @apiUse   AdminAuth
+     * @apiParam {Number} [page] 页码，从 1 开始，默认 1
+     * @apiParam {Number} [per_page] 每页记录数，默认 10
+     * @apiParam {Number} [id] 管理员 ID，按 ID 筛选
+     * @apiParam {String} [username] 登录账号，支持包含匹配
+     * @apiParam {String} [nickname] 显示昵称，支持包含匹配
+     * @apiParam {String} [mobile] 手机号码，按完整号码筛选
+     * @apiParam {String} [email] 电子邮箱，按完整邮箱筛选
+     * @apiParam {Number} [status] 账号状态，可选 1 正常、2 隐藏、3 禁用
+     * @apiParam {Number} [group] 传入 1 时在列表中附带管理员所属的完整角色组信息
+     * @apiParam {String} [order_by] 排序字段，多个字段用逗号分隔
+     * @apiParam {String} [order_by_direction] 排序方向，可选 asc 或 desc，默认 desc
+     * @apiSuccess {Object[]} data.list 当前页的管理员列表
+     * @apiSuccess {Number} data.page 当前页码，从 1 开始
+     * @apiSuccess {Number} data.per_page 每页记录数
+     * @apiSuccess {Number} data.total 符合查询条件的记录总数
      */
     #[Permission('permission:admin:index')]
-    #[OA\Get(
-        path: '/admin/permission/admin/index',
-        operationId: 'listAdmins',
-        summary: '分页查询管理员',
-        security: ApiDocumentation::ADMIN,
-        tags: ['权限管理/管理员'],
-        parameters: [
-            new OA\QueryParameter(name: 'page', schema: new OA\Schema(type: 'integer', default: 1)),
-            new OA\QueryParameter(name: 'per_page', schema: new OA\Schema(type: 'integer', default: 10)),
-            new OA\QueryParameter(name: 'id', schema: new OA\Schema(type: 'integer')),
-            new OA\QueryParameter(name: 'username', schema: new OA\Schema(type: 'string')),
-            new OA\QueryParameter(name: 'nickname', schema: new OA\Schema(type: 'string')),
-            new OA\QueryParameter(name: 'mobile', schema: new OA\Schema(type: 'string')),
-            new OA\QueryParameter(name: 'email', schema: new OA\Schema(type: 'string')),
-            new OA\QueryParameter(name: 'status', schema: new OA\Schema(type: 'integer', enum: [1, 2, 3])),
-            new OA\QueryParameter(name: 'group', description: '传入 1 返回完整角色组信息', schema: new OA\Schema(type: 'integer', enum: [1])),
-            new OA\QueryParameter(name: 'order_by', description: '排序字段，多个字段用逗号分隔', schema: new OA\Schema(type: 'string')),
-            new OA\QueryParameter(name: 'order_by_direction', description: '未显式指定方向时使用的排序方向', schema: new OA\Schema(type: 'string', enum: ['asc', 'desc'], default: 'desc')),
-        ],
-        responses: [
-            new OA\Response(
-                response: 200,
-                description: '响应体包含业务状态码、消息和数据',
-                content: new OA\JsonContent(oneOf: [
-                    new OA\Schema(allOf: [
-                        new OA\Schema(ref: '#/components/schemas/ApiResponse'),
-                        new OA\Schema(properties: [
-                            new OA\Property(
-                                property: 'data',
-                                description: '管理员分页数据',
-                                allOf: [new OA\Schema(ref: '#/components/schemas/AdminPage')],
-                            ),
-                        ]),
-                    ]),
-                    new OA\Schema(ref: '#/components/schemas/ApiError'),
-                ]),
-            ),
-            new OA\Response(response: 500, description: '服务内部错误'),
-        ],
-    )]
     public function index(): Result
     {
         return $this->success(
@@ -89,37 +64,21 @@ final class AdminController extends AbstractController
      *
      * @param AdminRequest $request
      * @return Result
+     * @api      {post} /admin/permission/admin/create [ZeroOne API > 权限管理 > 管理员] 创建管理员
+     * @apiName  createAdmin
+     * @apiGroup ZeroOne API > 权限管理 > 管理员
+     * @apiUse   AdminAuth
+     * @apiParam {Object[]} group_ids 管理员所属角色组 ID 列表，至少提交空数组
+     * @apiParam {String} username 登录账号，3 至 30 位字母、数字或下划线
+     * @apiParam {String} nickname 管理员显示昵称
+     * @apiParam {String} mobile 手机号码，可选，须为有效中国大陆手机号
+     * @apiParam {String} email 电子邮箱，可选，须为有效邮箱地址
+     * @apiParam {String} password 登录密码
+     * @apiParam {Number} status 账号状态，可选 1 正常或 2 隐藏
+     * @apiSuccess {Object} data EmptyData
      */
     #[Scene('create')]
     #[Permission('permission:admin:create')]
-    #[OA\Post(
-        path: '/admin/permission/admin/create',
-        operationId: 'createAdmin',
-        summary: '创建管理员',
-        security: ApiDocumentation::ADMIN,
-        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(allOf: [new OA\Schema(ref: '#/components/schemas/AdminRequest')], required: ['group_ids', 'username', 'nickname', 'password', 'status'])),
-        tags: ['权限管理/管理员'],
-        responses: [
-            new OA\Response(
-                response: 200,
-                description: '响应体包含业务状态码、消息和数据',
-                content: new OA\JsonContent(oneOf: [
-                    new OA\Schema(allOf: [
-                        new OA\Schema(ref: '#/components/schemas/ApiResponse'),
-                        new OA\Schema(properties: [
-                            new OA\Property(
-                                property: 'data',
-                                description: '操作成功，无附加数据，返回空数组',
-                                allOf: [new OA\Schema(ref: '#/components/schemas/EmptyData')],
-                            ),
-                        ]),
-                    ]),
-                    new OA\Schema(ref: '#/components/schemas/ApiError'),
-                ]),
-            ),
-            new OA\Response(response: 500, description: '服务内部错误'),
-        ],
-    )]
     public function create(AdminRequest $request): Result
     {
         $this->service->createAdmin($request->validated());
@@ -131,38 +90,22 @@ final class AdminController extends AbstractController
      *
      * @param AdminRequest $request
      * @return Result
+     * @api      {get} /admin/permission/admin/detail [ZeroOne API > 权限管理 > 管理员] 查询管理员详情
+     * @apiName  getAdmin
+     * @apiGroup ZeroOne API > 权限管理 > 管理员
+     * @apiUse   AdminAuth
+     * @apiParam {Number} id 管理员 ID
+     * @apiSuccess {Number} data.id 管理员 ID
+     * @apiSuccess {String} data.username 登录账号
+     * @apiSuccess {String} data.nickname 显示昵称
+     * @apiSuccess {String} data.avatar 头像地址
+     * @apiSuccess {String} data.email 电子邮箱
+     * @apiSuccess {String} data.mobile 手机号码
+     * @apiSuccess {Number} data.status 账号状态，1 正常，2 隐藏，3 禁用
+     * @apiSuccess {String} data.login_time 最近一次登录时间，未登录时可为空
+     * @apiSuccess {Object[]} data.group 管理员所属的角色组列表
      */
     #[Scene('detail')]
-    #[OA\Get(
-        path: '/admin/permission/admin/detail',
-        operationId: 'getAdmin',
-        summary: '查询管理员详情',
-        security: ApiDocumentation::ADMIN,
-        tags: ['权限管理/管理员'],
-        parameters: [
-            new OA\QueryParameter(name: 'id', required: true, schema: new OA\Schema(type: 'integer', minimum: 2)),
-        ],
-        responses: [
-            new OA\Response(
-                response: 200,
-                description: '响应体包含业务状态码、消息和数据',
-                content: new OA\JsonContent(oneOf: [
-                    new OA\Schema(allOf: [
-                        new OA\Schema(ref: '#/components/schemas/ApiResponse'),
-                        new OA\Schema(properties: [
-                            new OA\Property(
-                                property: 'data',
-                                description: '管理员资料及所属角色组',
-                                allOf: [new OA\Schema(ref: '#/components/schemas/Admin')],
-                            ),
-                        ]),
-                    ]),
-                    new OA\Schema(ref: '#/components/schemas/ApiError'),
-                ]),
-            ),
-            new OA\Response(response: 500, description: '服务内部错误'),
-        ],
-    )]
     public function detail(AdminRequest $request): Result
     {
         return $this->success($this->service->detail((int)$request->validated()['id']));
@@ -173,38 +116,23 @@ final class AdminController extends AbstractController
      *
      * @param AdminRequest $request
      * @return Result
+     * @api            {post} /admin/permission/admin/update [ZeroOne API > 权限管理 > 管理员] 更新管理员
+     * @apiName        updateAdmin
+     * @apiGroup       ZeroOne API > 权限管理 > 管理员
+     * @apiDescription 请提交完整的 group_ids 列表。省略时服务按空列表处理角色组。password 可省略。
+     * @apiUse         AdminAuth
+     * @apiParam {Number} id 待修改的管理员 ID
+     * @apiParam {Object[]} group_ids 管理员所属角色组 ID 列表，提交完整列表，空数组表示移除所有角色组
+     * @apiParam {String} username 登录账号，3 至 30 位字母、数字或下划线
+     * @apiParam {String} nickname 管理员显示昵称
+     * @apiParam {String} mobile 手机号码，可选，须为有效中国大陆手机号
+     * @apiParam {String} email 电子邮箱，可选，须为有效邮箱地址
+     * @apiParam {String} password 登录密码，可选，省略或为空时保留原密码
+     * @apiParam {Number} status 账号状态，可选 1 正常或 2 隐藏
+     * @apiSuccess {Object} data EmptyData
      */
     #[Scene('update')]
     #[Permission('permission:admin:update')]
-    #[OA\Post(
-        path: '/admin/permission/admin/update',
-        operationId: 'updateAdmin',
-        description: '请提交完整的 group_ids 列表。省略时服务按空列表处理角色组。password 可省略。',
-        summary: '更新管理员',
-        security: ApiDocumentation::ADMIN,
-        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(allOf: [new OA\Schema(ref: '#/components/schemas/AdminRequest')], required: ['id', 'username', 'nickname', 'status'])),
-        tags: ['权限管理/管理员'],
-        responses: [
-            new OA\Response(
-                response: 200,
-                description: '响应体包含业务状态码、消息和数据',
-                content: new OA\JsonContent(oneOf: [
-                    new OA\Schema(allOf: [
-                        new OA\Schema(ref: '#/components/schemas/ApiResponse'),
-                        new OA\Schema(properties: [
-                            new OA\Property(
-                                property: 'data',
-                                description: '操作成功，无附加数据，返回空数组',
-                                allOf: [new OA\Schema(ref: '#/components/schemas/EmptyData')],
-                            ),
-                        ]),
-                    ]),
-                    new OA\Schema(ref: '#/components/schemas/ApiError'),
-                ]),
-            ),
-            new OA\Response(response: 500, description: '服务内部错误'),
-        ],
-    )]
     public function update(AdminRequest $request): Result
     {
         $this->service->modify($request->validated());
@@ -217,37 +145,15 @@ final class AdminController extends AbstractController
      * @param AdminRequest $request
      * @return Result
      * @throws Exception
+     * @api      {post} /admin/permission/admin/delete [ZeroOne API > 权限管理 > 管理员] 删除管理员
+     * @apiName  deleteAdmin
+     * @apiGroup ZeroOne API > 权限管理 > 管理员
+     * @apiUse   AdminAuth
+     * @apiParam {Number} id 待删除的管理员 ID
+     * @apiSuccess {Object} data EmptyData
      */
     #[Scene('delete')]
     #[Permission('permission:admin:delete')]
-    #[OA\Post(
-        path: '/admin/permission/admin/delete',
-        operationId: 'deleteAdmin',
-        summary: '删除管理员',
-        security: ApiDocumentation::ADMIN,
-        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(ref: '#/components/schemas/ManagedIdRequest')),
-        tags: ['权限管理/管理员'],
-        responses: [
-            new OA\Response(
-                response: 200,
-                description: '响应体包含业务状态码、消息和数据',
-                content: new OA\JsonContent(oneOf: [
-                    new OA\Schema(allOf: [
-                        new OA\Schema(ref: '#/components/schemas/ApiResponse'),
-                        new OA\Schema(properties: [
-                            new OA\Property(
-                                property: 'data',
-                                description: '操作成功，无附加数据，返回空数组',
-                                allOf: [new OA\Schema(ref: '#/components/schemas/EmptyData')],
-                            ),
-                        ]),
-                    ]),
-                    new OA\Schema(ref: '#/components/schemas/ApiError'),
-                ]),
-            ),
-            new OA\Response(response: 500, description: '服务内部错误'),
-        ],
-    )]
     public function delete(AdminRequest $request): Result
     {
         $this->service->deleteById($request->validated()['id']);
@@ -260,34 +166,21 @@ final class AdminController extends AbstractController
      * @return Result
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     * @api      {get} /admin/current_user/info [ZeroOne API > 当前用户] 获取当前管理员资料
+     * @apiName  getCurrentUser
+     * @apiGroup ZeroOne API > 当前用户
+     * @apiUse   AdminAuth
+     * @apiSuccess {Number} data.id 管理员 ID
+     * @apiSuccess {String} data.username 登录账号
+     * @apiSuccess {String} data.nickname 显示昵称
+     * @apiSuccess {String} data.avatar 头像地址
+     * @apiSuccess {String} data.status 账号状态字符串，1 正常，2 隐藏，3 禁用
+     * @apiSuccess {Number} data.loginFailure 已记录的登录失败次数
+     * @apiSuccess {String} data.loginTime 最近一次登录时间
+     * @apiSuccess {Number} data.isSuperAdmin 超级管理员标记，1 是，2 否
+     * @apiSuccess {String} data.code 角色标识，例如 SuperAdmin
+     * @apiSuccess {Object[]} data.permissions 当前账号拥有的权限标识列表
      */
-    #[OA\Get(
-        path: '/admin/current_user/info',
-        operationId: 'getCurrentUser',
-        summary: '获取当前管理员资料',
-        security: ApiDocumentation::ADMIN,
-        tags: ['当前用户'],
-        responses: [
-            new OA\Response(
-                response: 200,
-                description: '响应体包含业务状态码、消息和数据',
-                content: new OA\JsonContent(oneOf: [
-                    new OA\Schema(allOf: [
-                        new OA\Schema(ref: '#/components/schemas/ApiResponse'),
-                        new OA\Schema(properties: [
-                            new OA\Property(
-                                property: 'data',
-                                description: '当前登录管理员资料',
-                                allOf: [new OA\Schema(ref: '#/components/schemas/CurrentUser')],
-                            ),
-                        ]),
-                    ]),
-                    new OA\Schema(ref: '#/components/schemas/ApiError'),
-                ]),
-            ),
-            new OA\Response(response: 500, description: '服务内部错误'),
-        ],
-    )]
     public function getCurrentUser(): Result
     {
         return $this->success($this->service->getCurrentUser($this->getUserToken()) ?? []);
@@ -299,34 +192,12 @@ final class AdminController extends AbstractController
      * @return Result
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     * @api      {get} /admin/current_user/permissions [ZeroOne API > 当前用户] 获取当前管理员菜单路由
+     * @apiName  getCurrentUserPermissions
+     * @apiGroup ZeroOne API > 当前用户
+     * @apiUse   AdminAuth
+     * @apiSuccess {Object} data MenuRoutes
      */
-    #[OA\Get(
-        path: '/admin/current_user/permissions',
-        operationId: 'getCurrentUserPermissions',
-        summary: '获取当前管理员菜单路由',
-        security: ApiDocumentation::ADMIN,
-        tags: ['当前用户'],
-        responses: [
-            new OA\Response(
-                response: 200,
-                description: '响应体包含业务状态码、消息和数据',
-                content: new OA\JsonContent(oneOf: [
-                    new OA\Schema(allOf: [
-                        new OA\Schema(ref: '#/components/schemas/ApiResponse'),
-                        new OA\Schema(properties: [
-                            new OA\Property(
-                                property: 'data',
-                                description: '当前管理员可访问的菜单路由树',
-                                allOf: [new OA\Schema(ref: '#/components/schemas/MenuRoutes')],
-                            ),
-                        ]),
-                    ]),
-                    new OA\Schema(ref: '#/components/schemas/ApiError'),
-                ]),
-            ),
-            new OA\Response(response: 500, description: '服务内部错误'),
-        ],
-    )]
     public function getCurrentUserRoutes(): Result
     {
         // 当前用户信息

@@ -1,0 +1,2828 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "version": "1.0.0",
+    "description": ""
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "tags": [
+    {
+      "name": "ZeroOne API / 当前用户"
+    },
+    {
+      "name": "ZeroOne API / 权限管理 / 操作日志"
+    },
+    {
+      "name": "ZeroOne API / 权限管理 / 管理员"
+    },
+    {
+      "name": "ZeroOne API / 权限管理 / 菜单规则"
+    },
+    {
+      "name": "ZeroOne API / 权限管理 / 角色组"
+    },
+    {
+      "name": "ZeroOne API / 认证"
+    }
+  ],
+  "paths": {
+    "/admin/current_user/info": {
+      "get": {
+        "operationId": "getCurrentUser",
+        "summary": "获取当前管理员资料",
+        "tags": [
+          "ZeroOne API / 当前用户"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ]
+      }
+    },
+    "/admin/current_user/permissions": {
+      "get": {
+        "operationId": "getCurrentUserPermissions",
+        "summary": "获取当前管理员菜单路由",
+        "tags": [
+          "ZeroOne API / 当前用户"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ]
+      }
+    },
+    "/admin/permission/oplog/detail": {
+      "get": {
+        "operationId": "getOperationLog",
+        "summary": "查询管理员操作日志详情",
+        "tags": [
+          "ZeroOne API / 权限管理 / 操作日志"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "description": "操作日志 ID，必须大于 0",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          },
+          {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ]
+      }
+    },
+    "/admin/permission/oplog/index": {
+      "get": {
+        "operationId": "listOperationLogs",
+        "summary": "分页查询管理员操作日志",
+        "tags": [
+          "ZeroOne API / 权限管理 / 操作日志"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "description": "页码，从 1 开始，默认 1",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          },
+          {
+            "name": "per_page",
+            "description": "每页记录数，默认 10",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          },
+          {
+            "name": "id",
+            "description": "按操作日志 ID 精确筛选",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          },
+          {
+            "name": "order_by",
+            "description": "排序字段，多个字段用逗号分隔",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "order_by_direction",
+            "description": "排序方向，可选 asc 或 desc，默认 desc",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ]
+      }
+    },
+    "/admin/permission/admin/create": {
+      "post": {
+        "operationId": "createAdmin",
+        "summary": "创建管理员",
+        "tags": [
+          "ZeroOne API / 权限管理 / 管理员"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "group_ids": {
+                    "type": "array",
+                    "description": "管理员所属角色组 ID 列表，至少提交空数组"
+                  },
+                  "username": {
+                    "type": "string",
+                    "description": "登录账号，3 至 30 位字母、数字或下划线"
+                  },
+                  "nickname": {
+                    "type": "string",
+                    "description": "管理员显示昵称"
+                  },
+                  "mobile": {
+                    "type": "string",
+                    "description": "手机号码，可选，须为有效中国大陆手机号"
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "电子邮箱，可选，须为有效邮箱地址"
+                  },
+                  "password": {
+                    "type": "string",
+                    "description": "登录密码"
+                  },
+                  "status": {
+                    "type": "integer",
+                    "description": "账号状态，可选 1 正常或 2 隐藏"
+                  }
+                },
+                "required": [
+                  "group_ids",
+                  "username",
+                  "nickname",
+                  "mobile",
+                  "email",
+                  "password",
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/permission/admin/delete": {
+      "post": {
+        "operationId": "deleteAdmin",
+        "summary": "删除管理员",
+        "tags": [
+          "ZeroOne API / 权限管理 / 管理员"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "待删除的管理员 ID"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/permission/admin/detail": {
+      "get": {
+        "operationId": "getAdmin",
+        "summary": "查询管理员详情",
+        "tags": [
+          "ZeroOne API / 权限管理 / 管理员"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "description": "管理员 ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          },
+          {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ]
+      }
+    },
+    "/admin/permission/admin/index": {
+      "get": {
+        "operationId": "listAdmins",
+        "summary": "分页查询管理员",
+        "tags": [
+          "ZeroOne API / 权限管理 / 管理员"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "description": "页码，从 1 开始，默认 1",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          },
+          {
+            "name": "per_page",
+            "description": "每页记录数，默认 10",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          },
+          {
+            "name": "id",
+            "description": "管理员 ID，按 ID 筛选",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          },
+          {
+            "name": "username",
+            "description": "登录账号，支持包含匹配",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "nickname",
+            "description": "显示昵称，支持包含匹配",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "mobile",
+            "description": "手机号码，按完整号码筛选",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "email",
+            "description": "电子邮箱，按完整邮箱筛选",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "status",
+            "description": "账号状态，可选 1 正常、2 隐藏、3 禁用",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          },
+          {
+            "name": "group",
+            "description": "传入 1 时在列表中附带管理员所属的完整角色组信息",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          },
+          {
+            "name": "order_by",
+            "description": "排序字段，多个字段用逗号分隔",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "order_by_direction",
+            "description": "排序方向，可选 asc 或 desc，默认 desc",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ]
+      }
+    },
+    "/admin/permission/admin/update": {
+      "post": {
+        "operationId": "updateAdmin",
+        "summary": "更新管理员",
+        "tags": [
+          "ZeroOne API / 权限管理 / 管理员"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "待修改的管理员 ID"
+                  },
+                  "group_ids": {
+                    "type": "array",
+                    "description": "管理员所属角色组 ID 列表，提交完整列表，空数组表示移除所有角色组"
+                  },
+                  "username": {
+                    "type": "string",
+                    "description": "登录账号，3 至 30 位字母、数字或下划线"
+                  },
+                  "nickname": {
+                    "type": "string",
+                    "description": "管理员显示昵称"
+                  },
+                  "mobile": {
+                    "type": "string",
+                    "description": "手机号码，可选，须为有效中国大陆手机号"
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "电子邮箱，可选，须为有效邮箱地址"
+                  },
+                  "password": {
+                    "type": "string",
+                    "description": "登录密码，可选，省略或为空时保留原密码"
+                  },
+                  "status": {
+                    "type": "integer",
+                    "description": "账号状态，可选 1 正常或 2 隐藏"
+                  }
+                },
+                "required": [
+                  "id",
+                  "group_ids",
+                  "username",
+                  "nickname",
+                  "mobile",
+                  "email",
+                  "password",
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/permission/rule/create": {
+      "post": {
+        "operationId": "createRule",
+        "summary": "创建目录、菜单或权限规则",
+        "tags": [
+          "ZeroOne API / 权限管理 / 菜单规则"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "新建时可不传，修改时填写待修改的权限规则 ID"
+                  },
+                  "pid": {
+                    "type": "integer",
+                    "description": "父级规则 ID，顶级规则使用 0"
+                  },
+                  "type": {
+                    "type": "integer",
+                    "description": "规则类型，1 目录、2 菜单、3 权限"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "目录、菜单或权限规则名称，最多 100 个字符"
+                  },
+                  "route_name": {
+                    "type": "string",
+                    "description": "前端路由名称，菜单类型必填"
+                  },
+                  "route_path": {
+                    "type": "string",
+                    "description": "前端路由路径，目录和菜单类型必填"
+                  },
+                  "component": {
+                    "type": "string",
+                    "description": "前端页面组件标识或路径，菜单类型必填"
+                  },
+                  "icon": {
+                    "type": "string",
+                    "description": "菜单图标标识，目录和菜单类型必填"
+                  },
+                  "perm": {
+                    "type": "string",
+                    "description": "权限标识，权限类型必填，例如 permission:admin:index"
+                  },
+                  "redirect": {
+                    "type": "string",
+                    "description": "目录的重定向目标，可选"
+                  },
+                  "remark": {
+                    "type": "string",
+                    "description": "规则备注，可选"
+                  },
+                  "weight": {
+                    "type": "integer",
+                    "description": "规则排序权重，数值越大越靠前"
+                  },
+                  "status": {
+                    "type": "integer",
+                    "description": "规则状态，可选 1 正常或 2 隐藏"
+                  },
+                  "always_show": {
+                    "type": "integer",
+                    "description": "是否始终显示目录，可选 1 是、2 否，权限类型不适用"
+                  },
+                  "keep_alive": {
+                    "type": "integer",
+                    "description": "是否缓存菜单页面，可选 1 是、2 否，仅菜单类型适用"
+                  }
+                },
+                "required": [
+                  "id",
+                  "pid",
+                  "type",
+                  "name",
+                  "route_name",
+                  "route_path",
+                  "component",
+                  "icon",
+                  "perm",
+                  "redirect",
+                  "remark",
+                  "weight",
+                  "status",
+                  "always_show",
+                  "keep_alive"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/permission/rule/delete": {
+      "post": {
+        "operationId": "deleteRule",
+        "summary": "删除权限规则",
+        "tags": [
+          "ZeroOne API / 权限管理 / 菜单规则"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "待删除的权限规则 ID"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/permission/rule/detail": {
+      "get": {
+        "operationId": "getRule",
+        "summary": "查询权限规则详情",
+        "tags": [
+          "ZeroOne API / 权限管理 / 菜单规则"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "description": "权限规则 ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          },
+          {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ]
+      }
+    },
+    "/admin/permission/rule/option": {
+      "get": {
+        "operationId": "getRuleOptions",
+        "summary": "获取权限规则选项",
+        "tags": [
+          "ZeroOne API / 权限管理 / 菜单规则"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ]
+      }
+    },
+    "/admin/permission/rule/index": {
+      "get": {
+        "operationId": "listRules",
+        "summary": "查询权限菜单树",
+        "tags": [
+          "ZeroOne API / 权限管理 / 菜单规则"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "description": "按权限规则 ID 筛选",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          },
+          {
+            "name": "status",
+            "description": "规则状态，可选 1 正常或 2 隐藏",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          },
+          {
+            "name": "order_by_direction",
+            "description": "排序方向，可选 asc 或 desc，默认 desc",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ]
+      }
+    },
+    "/admin/permission/rule/update": {
+      "post": {
+        "operationId": "updateRule",
+        "summary": "更新权限规则",
+        "tags": [
+          "ZeroOne API / 权限管理 / 菜单规则"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "待修改的权限规则 ID"
+                  },
+                  "pid": {
+                    "type": "integer",
+                    "description": "父级规则 ID，顶级规则使用 0"
+                  },
+                  "type": {
+                    "type": "integer",
+                    "description": "规则类型，1 目录、2 菜单、3 权限"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "目录、菜单或权限规则名称，最多 100 个字符"
+                  },
+                  "route_name": {
+                    "type": "string",
+                    "description": "前端路由名称，菜单类型必填"
+                  },
+                  "route_path": {
+                    "type": "string",
+                    "description": "前端路由路径，目录和菜单类型必填"
+                  },
+                  "component": {
+                    "type": "string",
+                    "description": "前端页面组件标识或路径，菜单类型必填"
+                  },
+                  "icon": {
+                    "type": "string",
+                    "description": "菜单图标标识，目录和菜单类型必填"
+                  },
+                  "perm": {
+                    "type": "string",
+                    "description": "权限标识，权限类型必填，例如 permission:admin:index"
+                  },
+                  "redirect": {
+                    "type": "string",
+                    "description": "目录的重定向目标，可选"
+                  },
+                  "remark": {
+                    "type": "string",
+                    "description": "规则备注，可选"
+                  },
+                  "weight": {
+                    "type": "integer",
+                    "description": "规则排序权重，数值越大越靠前"
+                  },
+                  "status": {
+                    "type": "integer",
+                    "description": "规则状态，可选 1 正常或 2 隐藏"
+                  },
+                  "always_show": {
+                    "type": "integer",
+                    "description": "是否始终显示目录，可选 1 是、2 否，权限类型不适用"
+                  },
+                  "keep_alive": {
+                    "type": "integer",
+                    "description": "是否缓存菜单页面，可选 1 是、2 否，仅菜单类型适用"
+                  }
+                },
+                "required": [
+                  "id",
+                  "pid",
+                  "type",
+                  "name",
+                  "route_name",
+                  "route_path",
+                  "component",
+                  "icon",
+                  "perm",
+                  "redirect",
+                  "remark",
+                  "weight",
+                  "status",
+                  "always_show",
+                  "keep_alive"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/permission/group/create": {
+      "post": {
+        "operationId": "createGroup",
+        "summary": "创建角色组",
+        "tags": [
+          "ZeroOne API / 权限管理 / 角色组"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "pid": {
+                    "type": "integer",
+                    "description": "上级角色组 ID，必须指向已存在的角色组"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "角色组名称"
+                  },
+                  "rules": {
+                    "type": "string",
+                    "description": "已授权的菜单规则 ID，多个 ID 使用英文逗号分隔"
+                  },
+                  "status": {
+                    "type": "integer",
+                    "description": "角色组状态，可选 1 正常或 2 隐藏"
+                  }
+                },
+                "required": [
+                  "pid",
+                  "name",
+                  "rules",
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/permission/group/delete": {
+      "post": {
+        "operationId": "deleteGroup",
+        "summary": "删除角色组",
+        "tags": [
+          "ZeroOne API / 权限管理 / 角色组"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "待删除的角色组 ID"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/permission/group/detail": {
+      "get": {
+        "operationId": "getGroup",
+        "summary": "查询角色组详情",
+        "tags": [
+          "ZeroOne API / 权限管理 / 角色组"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "description": "角色组 ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          },
+          {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ]
+      }
+    },
+    "/admin/permission/group/menuIds": {
+      "get": {
+        "operationId": "getGroupMenuIds",
+        "summary": "获取角色组菜单权限 ID",
+        "tags": [
+          "ZeroOne API / 权限管理 / 角色组"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "description": "角色组 ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          },
+          {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ]
+      }
+    },
+    "/admin/permission/group/option": {
+      "get": {
+        "operationId": "getGroupOptions",
+        "summary": "获取角色组选项",
+        "tags": [
+          "ZeroOne API / 权限管理 / 角色组"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ]
+      }
+    },
+    "/admin/permission/group/index": {
+      "get": {
+        "operationId": "listGroups",
+        "summary": "分页查询角色组",
+        "tags": [
+          "ZeroOne API / 权限管理 / 角色组"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "description": "页码，默认 1",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          },
+          {
+            "name": "per_page",
+            "description": "每页数量，默认 10",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          },
+          {
+            "name": "id",
+            "description": "角色组 ID，按 ID 筛选",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          },
+          {
+            "name": "name",
+            "description": "角色组名称，支持包含匹配",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "status",
+            "description": "角色组状态，可选 1 正常、2 隐藏、3 禁用",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          },
+          {
+            "name": "order_by",
+            "description": "排序字段，多个字段用逗号分隔",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "order_by_direction",
+            "description": "排序方向，可选 asc 或 desc，默认 desc",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ]
+      }
+    },
+    "/admin/permission/group/update": {
+      "post": {
+        "operationId": "updateGroup",
+        "summary": "更新角色组",
+        "tags": [
+          "ZeroOne API / 权限管理 / 角色组"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "待修改的角色组 ID"
+                  },
+                  "pid": {
+                    "type": "integer",
+                    "description": "上级角色组 ID，必须指向已存在的角色组"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "角色组名称"
+                  },
+                  "rules": {
+                    "type": "string",
+                    "description": "已授权的菜单规则 ID，多个 ID 使用英文逗号分隔"
+                  },
+                  "status": {
+                    "type": "integer",
+                    "description": "角色组状态，可选 1 正常或 2 隐藏"
+                  }
+                },
+                "required": [
+                  "id",
+                  "pid",
+                  "name",
+                  "rules",
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/oauth/certificate": {
+      "get": {
+        "operationId": "getCertificate",
+        "summary": "签发 API 调用凭证",
+        "tags": [
+          "ZeroOne API / 认证"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/admin/login/captcha": {
+      "get": {
+        "operationId": "getLoginCaptcha",
+        "summary": "获取登录验证码图片",
+        "tags": [
+          "ZeroOne API / 认证"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ]
+      }
+    },
+    "/admin/login": {
+      "post": {
+        "operationId": "login",
+        "summary": "管理员登录",
+        "tags": [
+          "ZeroOne API / 认证"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": {
+                    "type": "string",
+                    "description": "管理员登录账号"
+                  },
+                  "password": {
+                    "type": "string",
+                    "description": "管理员登录密码"
+                  },
+                  "captcha": {
+                    "type": "string",
+                    "description": "用户提交的图形验证码文本"
+                  },
+                  "captcha_key": {
+                    "type": "string",
+                    "description": "获取验证码时返回的验证码标识 data.key"
+                  }
+                },
+                "required": [
+                  "username",
+                  "password",
+                  "captcha",
+                  "captcha_key"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/current_user/logout": {
+      "post": {
+        "operationId": "logout",
+        "summary": "管理员登出并撤销会话",
+        "tags": [
+          "ZeroOne API / 认证"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ]
+      }
+    },
+    "/admin/current_user/refresh_token": {
+      "post": {
+        "operationId": "refreshToken",
+        "summary": "刷新管理员访问令牌",
+        "tags": [
+          "ZeroOne API / 认证"
+        ],
+        "responses": {
+          "200": {
+            "description": "业务响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "处理结果提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "signature",
+            "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "timestamp",
+            "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "refresh_token": {
+                    "type": "string",
+                    "description": "登录或上次刷新时返回的刷新令牌"
+                  }
+                },
+                "required": [
+                  "refresh_token"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use App\Http\Admin\Middleware\OperationMiddleware;
-use App\Http\Common\Controller\SwaggerController;
 use App\Http\Common\Middleware\SignatureMiddleware;
 use Hyperf\HttpServer\Router\Router;
 use function Hyperf\Support\env;
@@ -97,7 +96,3 @@ RouteFactory::createMultiple([
     ]
 ]);
 
-if (env('SWAGGER_ENABLED', true)) {
-    Router::get('/swagger', [SwaggerController::class, 'index']);
-    Router::get('/swagger/openapi.json', [SwaggerController::class, 'specification']);
-}

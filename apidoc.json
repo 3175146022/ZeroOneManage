@@ -1,0 +1,51 @@
+{
+  "name": "ZeroOne API",
+  "version": "1.0.0",
+  "description": "ZeroOne Hyperf 管理后台与认证 API。HTTP 200 时，code=200 表示成功，0 表示业务失败，403 表示未登录或权限不足，404 表示资源不存在，422 表示参数校验失败。APP_DEBUG=true 时跳过管理端签名验证。",
+  "title": "ZeroOne API",
+  "url": "",
+  "sampleUrl": "http://127.0.0.1:9501",
+  "header": {
+    "title": "认证请求",
+    "fields": {
+      "认证": [
+        {
+          "group": "认证信息",
+          "field": "app_key",
+          "optional": false,
+          "type": "String",
+          "description": "通过 GET /oauth/certificate 获取的应用标识，通过请求头提交。"
+        },
+        {
+          "group": "认证信息",
+          "field": "X-Access-Token",
+          "optional": false,
+          "type": "String",
+          "description": "已登录接口所需的访问令牌。登录和刷新接口返回 access_token。"
+        },
+        {
+          "group": "签名参数",
+          "field": "timestamp",
+          "optional": false,
+          "type": "Number",
+          "description": "Unix 秒级时间戳，服务器时间偏差需在 300 秒以内。"
+        },
+        {
+          "group": "签名参数",
+          "field": "signature",
+          "optional": false,
+          "type": "String",
+          "description": "按字典序排序请求参数后，以 app_secret 执行 HMAC-SHA256 得到的十六进制摘要。"
+        }
+      ]
+    }
+  },
+  "order": [
+    "认证",
+    "当前用户",
+    "权限管理 > 管理员",
+    "权限管理 > 角色组",
+    "权限管理 > 菜单规则",
+    "权限管理 > 操作日志"
+  ]
+}

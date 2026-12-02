@@ -1,0 +1,10 @@
+{
+  "devDependencies": {
+    "apidoc": "^1.2.0"
+  },
+  "name": "zeroone-api-docs",
+  "private": true,
+  "scripts": {
+    "docs:api": "node scripts/generate-api-docs.js"
+  }
+}

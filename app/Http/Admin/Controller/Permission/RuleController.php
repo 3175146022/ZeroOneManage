@@ -7,19 +7,15 @@ use App\Helper\Attribute\Permission;
 use App\Http\Admin\AbstractController;
 use App\Http\Admin\Request\RuleRequest;
 use App\Http\Admin\Service\Permission\RuleService;
-use App\Http\Common\ApiDocumentation;
 use App\Http\Common\Result;
 use Exception;
-use Hyperf\Swagger\Annotation\HyperfServer;
 use Hyperf\Validation\Annotation\Scene;
-use OpenApi\Attributes as OA;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\NotFoundExceptionInterface;
 
 /**
  * 权限 - 规则
  */
-#[HyperfServer('http')]
 final class RuleController extends AbstractController
 {
     public function __construct(
@@ -32,40 +28,16 @@ final class RuleController extends AbstractController
      * @return Result
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     * @api      {get} /admin/permission/rule/index [ZeroOne API > 权限管理 > 菜单规则] 查询权限菜单树
+     * @apiName  listRules
+     * @apiGroup ZeroOne API > 权限管理 > 菜单规则
+     * @apiUse   AdminAuth
+     * @apiParam {Number} [id] 按权限规则 ID 筛选
+     * @apiParam {Number} [status] 规则状态，可选 1 正常或 2 隐藏
+     * @apiParam {String} [order_by_direction] 排序方向，可选 asc 或 desc，默认 desc
+     * @apiSuccess {Object} data Rules
      */
     #[Permission('permission:rule:index')]
-    #[OA\Get(
-        path: '/admin/permission/rule/index',
-        operationId: 'listRules',
-        summary: '查询权限菜单树',
-        security: ApiDocumentation::ADMIN,
-        tags: ['权限管理/菜单规则'],
-        parameters: [
-            new OA\QueryParameter(name: 'id', schema: new OA\Schema(type: 'integer')),
-            new OA\QueryParameter(name: 'status', schema: new OA\Schema(type: 'integer', enum: [1, 2, 3])),
-            new OA\QueryParameter(name: 'order_by_direction', description: '未显式指定方向时使用的排序方向', schema: new OA\Schema(type: 'string', default: 'desc', enum: ['asc', 'desc'])),
-        ],
-        responses: [
-            new OA\Response(
-                response: 200,
-                description: '响应体包含业务状态码、消息和数据',
-                content: new OA\JsonContent(oneOf: [
-                    new OA\Schema(allOf: [
-                        new OA\Schema(ref: '#/components/schemas/ApiResponse'),
-                        new OA\Schema(properties: [
-                            new OA\Property(
-                                property: 'data',
-                                description: '目录、菜单和权限规则树',
-                                allOf: [new OA\Schema(ref: '#/components/schemas/Rules')],
-                            ),
-                        ]),
-                    ]),
-                    new OA\Schema(ref: '#/components/schemas/ApiError'),
-                ]),
-            ),
-            new OA\Response(response: 500, description: '服务内部错误'),
-        ],
-    )]
     public function index(): Result
     {
         return $this->success($this->service->getList($this->getRequestData()));
@@ -76,38 +48,28 @@ final class RuleController extends AbstractController
      *
      * @param RuleRequest $request
      * @return Result
+     * @api      {get} /admin/permission/rule/detail [ZeroOne API > 权限管理 > 菜单规则] 查询权限规则详情
+     * @apiName  getRule
+     * @apiGroup ZeroOne API > 权限管理 > 菜单规则
+     * @apiUse   AdminAuth
+     * @apiParam {Number} id 权限规则 ID
+     * @apiSuccess {Number} data.id 菜单规则 ID
+     * @apiSuccess {Number} data.pid 父级规则 ID，0 表示顶级
+     * @apiSuccess {Number} data.type 规则类型，1 目录，2 菜单，3 权限
+     * @apiSuccess {String} data.name 目录、菜单或权限规则的名称
+     * @apiSuccess {String} data.route_name 前端路由名称
+     * @apiSuccess {String} data.route_path 前端路由路径
+     * @apiSuccess {String} data.component 前端页面组件标识或路径
+     * @apiSuccess {String} data.redirect 路由重定向目标
+     * @apiSuccess {String} data.icon 菜单图标标识
+     * @apiSuccess {String} data.perm 权限标识，例如 permission:admin:index
+     * @apiSuccess {Number} data.always_show 目录只有一个子路由时是否仍显示目录，1 是，2 否
+     * @apiSuccess {Number} data.keep_alive 是否缓存菜单对应的页面，1 是，2 否
+     * @apiSuccess {Number} data.weight 规则排序权重
+     * @apiSuccess {Number} data.status 规则状态，1 正常，2 隐藏，3 禁用
+     * @apiSuccess {Object[]} data.children 下级目录、菜单或权限规则列表
      */
     #[Scene('detail')]
-    #[OA\Get(
-        path: '/admin/permission/rule/detail',
-        operationId: 'getRule',
-        summary: '查询权限规则详情',
-        security: ApiDocumentation::ADMIN,
-        tags: ['权限管理/菜单规则'],
-        parameters: [
-            new OA\QueryParameter(name: 'id', required: true, schema: new OA\Schema(type: 'integer')),
-        ],
-        responses: [
-            new OA\Response(
-                response: 200,
-                description: '响应体包含业务状态码、消息和数据',
-                content: new OA\JsonContent(oneOf: [
-                    new OA\Schema(allOf: [
-                        new OA\Schema(ref: '#/components/schemas/ApiResponse'),
-                        new OA\Schema(properties: [
-                            new OA\Property(
-                                property: 'data',
-                                description: '菜单规则资料',
-                                allOf: [new OA\Schema(ref: '#/components/schemas/Rule')],
-                            ),
-                        ]),
-                    ]),
-                    new OA\Schema(ref: '#/components/schemas/ApiError'),
-                ]),
-            ),
-            new OA\Response(response: 500, description: '服务内部错误'),
-        ],
-    )]
     public function detail(RuleRequest $request): Result
     {
         return $this->success($this->service->findById($request->validated()['id']));
@@ -118,38 +80,30 @@ final class RuleController extends AbstractController
      *
      * @param RuleRequest $request
      * @return Result
+     * @api            {post} /admin/permission/rule/create [ZeroOne API > 权限管理 > 菜单规则] 创建目录、菜单或权限规则
+     * @apiName        createRule
+     * @apiGroup       ZeroOne API > 权限管理 > 菜单规则
+     * @apiDescription 目录需要 route_path 和 icon，菜单还需要 route_name 与 component，权限规则需要 perm。
+     * @apiUse         AdminAuth
+     * @apiParam {Number} id 新建时可不传，修改时填写待修改的权限规则 ID
+     * @apiParam {Number} pid 父级规则 ID，顶级规则使用 0
+     * @apiParam {Number} type 规则类型，1 目录、2 菜单、3 权限
+     * @apiParam {String} name 目录、菜单或权限规则名称，最多 100 个字符
+     * @apiParam {String} route_name 前端路由名称，菜单类型必填
+     * @apiParam {String} route_path 前端路由路径，目录和菜单类型必填
+     * @apiParam {String} component 前端页面组件标识或路径，菜单类型必填
+     * @apiParam {String} icon 菜单图标标识，目录和菜单类型必填
+     * @apiParam {String} perm 权限标识，权限类型必填，例如 permission:admin:index
+     * @apiParam {String} redirect 目录的重定向目标，可选
+     * @apiParam {String} remark 规则备注，可选
+     * @apiParam {Number} weight 规则排序权重，数值越大越靠前
+     * @apiParam {Number} status 规则状态，可选 1 正常或 2 隐藏
+     * @apiParam {Number} always_show 是否始终显示目录，可选 1 是、2 否，权限类型不适用
+     * @apiParam {Number} keep_alive 是否缓存菜单页面，可选 1 是、2 否，仅菜单类型适用
+     * @apiSuccess {Object} data EmptyData
      */
     #[Scene('create')]
     #[Permission('permission:rule:create')]
-    #[OA\Post(
-        path: '/admin/permission/rule/create',
-        operationId: 'createRule',
-        description: '目录需要 route_path 和 icon，菜单还需要 route_name 与 component，权限规则需要 perm。',
-        summary: '创建目录、菜单或权限规则',
-        security: ApiDocumentation::ADMIN,
-        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(required: ['pid', 'type', 'name', 'weight', 'status'], allOf: [new OA\Schema(ref: '#/components/schemas/RuleRequest')])),
-        tags: ['权限管理/菜单规则'],
-        responses: [
-            new OA\Response(
-                response: 200,
-                description: '响应体包含业务状态码、消息和数据',
-                content: new OA\JsonContent(oneOf: [
-                    new OA\Schema(allOf: [
-                        new OA\Schema(ref: '#/components/schemas/ApiResponse'),
-                        new OA\Schema(properties: [
-                            new OA\Property(
-                                property: 'data',
-                                description: '操作成功，无附加数据，返回空数组',
-                                allOf: [new OA\Schema(ref: '#/components/schemas/EmptyData')],
-                            ),
-                        ]),
-                    ]),
-                    new OA\Schema(ref: '#/components/schemas/ApiError'),
-                ]),
-            ),
-            new OA\Response(response: 500, description: '服务内部错误'),
-        ],
-    )]
     public function create(RuleRequest $request): Result
     {
         $this->service->create($request->validated());
@@ -161,38 +115,31 @@ final class RuleController extends AbstractController
      *
      * @param RuleRequest $request
      * @return Result
+     * @api            {post} /admin/permission/rule/update [ZeroOne API > 权限管理 > 菜单规则] 更新权限规则
+     * @apiName        updateRule
+     * @apiGroup       ZeroOne API > 权限管理 > 菜单规则
+     * @apiDescription 目录需要 route_path 和 icon。菜单还需要 route_name 与 component。权限规则需要 perm。
+     * @apiUse         AdminAuth
+     * @apiParam {Number} id 待修改的权限规则 ID
+     * @apiParam {Number} id 待修改的权限规则 ID
+     * @apiParam {Number} pid 父级规则 ID，顶级规则使用 0
+     * @apiParam {Number} type 规则类型，1 目录、2 菜单、3 权限
+     * @apiParam {String} name 目录、菜单或权限规则名称，最多 100 个字符
+     * @apiParam {String} route_name 前端路由名称，菜单类型必填
+     * @apiParam {String} route_path 前端路由路径，目录和菜单类型必填
+     * @apiParam {String} component 前端页面组件标识或路径，菜单类型必填
+     * @apiParam {String} icon 菜单图标标识，目录和菜单类型必填
+     * @apiParam {String} perm 权限标识，权限类型必填，例如 permission:admin:index
+     * @apiParam {String} redirect 目录的重定向目标，可选
+     * @apiParam {String} remark 规则备注，可选
+     * @apiParam {Number} weight 规则排序权重，数值越大越靠前
+     * @apiParam {Number} status 规则状态，可选 1 正常或 2 隐藏
+     * @apiParam {Number} always_show 是否始终显示目录，可选 1 是、2 否，权限类型不适用
+     * @apiParam {Number} keep_alive 是否缓存菜单页面，可选 1 是、2 否，仅菜单类型适用
+     * @apiSuccess {Object} data EmptyData
      */
     #[Scene('update')]
     #[Permission('permission:rule:update')]
-    #[OA\Post(
-        path: '/admin/permission/rule/update',
-        operationId: 'updateRule',
-        description: '目录需要 route_path 和 icon。菜单还需要 route_name 与 component。权限规则需要 perm。',
-        summary: '更新权限规则',
-        security: ApiDocumentation::ADMIN,
-        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(required: ['id', 'pid', 'type', 'name', 'weight', 'status'], allOf: [new OA\Schema(ref: '#/components/schemas/RuleRequest')])),
-        tags: ['权限管理/菜单规则'],
-        responses: [
-            new OA\Response(
-                response: 200,
-                description: '响应体包含业务状态码、消息和数据',
-                content: new OA\JsonContent(oneOf: [
-                    new OA\Schema(allOf: [
-                        new OA\Schema(ref: '#/components/schemas/ApiResponse'),
-                        new OA\Schema(properties: [
-                            new OA\Property(
-                                property: 'data',
-                                description: '操作成功，无附加数据，返回空数组',
-                                allOf: [new OA\Schema(ref: '#/components/schemas/EmptyData')],
-                            ),
-                        ]),
-                    ]),
-                    new OA\Schema(ref: '#/components/schemas/ApiError'),
-                ]),
-            ),
-            new OA\Response(response: 500, description: '服务内部错误'),
-        ],
-    )]
     public function update(RuleRequest $request): Result
     {
         $params = $request->validated();
@@ -206,37 +153,15 @@ final class RuleController extends AbstractController
      * @param RuleRequest $request
      * @return Result
      * @throws Exception
+     * @api      {post} /admin/permission/rule/delete [ZeroOne API > 权限管理 > 菜单规则] 删除权限规则
+     * @apiName  deleteRule
+     * @apiGroup ZeroOne API > 权限管理 > 菜单规则
+     * @apiUse   AdminAuth
+     * @apiParam {Number} id 待删除的权限规则 ID
+     * @apiSuccess {Object} data EmptyData
      */
     #[Scene('delete')]
     #[Permission('permission:rule:delete')]
-    #[OA\Post(
-        path: '/admin/permission/rule/delete',
-        operationId: 'deleteRule',
-        summary: '删除权限规则',
-        security: ApiDocumentation::ADMIN,
-        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(ref: '#/components/schemas/RuleIdRequest')),
-        tags: ['权限管理/菜单规则'],
-        responses: [
-            new OA\Response(
-                response: 200,
-                description: '响应体包含业务状态码、消息和数据',
-                content: new OA\JsonContent(oneOf: [
-                    new OA\Schema(allOf: [
-                        new OA\Schema(ref: '#/components/schemas/ApiResponse'),
-                        new OA\Schema(properties: [
-                            new OA\Property(
-                                property: 'data',
-                                description: '操作成功，无附加数据，返回空数组',
-                                allOf: [new OA\Schema(ref: '#/components/schemas/EmptyData')],
-                            ),
-                        ]),
-                    ]),
-                    new OA\Schema(ref: '#/components/schemas/ApiError'),
-                ]),
-            ),
-            new OA\Response(response: 500, description: '服务内部错误'),
-        ],
-    )]
     public function delete(RuleRequest $request): Result
     {
         $this->service->deleteById($request->validated()['id']);
@@ -247,34 +172,12 @@ final class RuleController extends AbstractController
      * 获取权限规则下拉选项
      *
      * @return Result
+     * @api      {get} /admin/permission/rule/option [ZeroOne API > 权限管理 > 菜单规则] 获取权限规则选项
+     * @apiName  getRuleOptions
+     * @apiGroup ZeroOne API > 权限管理 > 菜单规则
+     * @apiUse   AdminAuth
+     * @apiSuccess {Object} data Options
      */
-    #[OA\Get(
-        path: '/admin/permission/rule/option',
-        operationId: 'getRuleOptions',
-        summary: '获取权限规则选项',
-        security: ApiDocumentation::ADMIN,
-        tags: ['权限管理/菜单规则'],
-        responses: [
-            new OA\Response(
-                response: 200,
-                description: '响应体包含业务状态码、消息和数据',
-                content: new OA\JsonContent(oneOf: [
-                    new OA\Schema(allOf: [
-                        new OA\Schema(ref: '#/components/schemas/ApiResponse'),
-                        new OA\Schema(properties: [
-                            new OA\Property(
-                                property: 'data',
-                                description: '下拉选项树',
-                                allOf: [new OA\Schema(ref: '#/components/schemas/Options')],
-                            ),
-                        ]),
-                    ]),
-                    new OA\Schema(ref: '#/components/schemas/ApiError'),
-                ]),
-            ),
-            new OA\Response(response: 500, description: '服务内部错误'),
-        ],
-    )]
     public function option(): Result
     {
         return $this->success($this->service->option());
