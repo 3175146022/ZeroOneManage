@@ -32,13 +32,13 @@ final class GroupController extends AbstractController
      * @apiName  listGroups
      * @apiGroup ZeroOne API > 权限管理 > 角色组
      * @apiUse   AdminAuth
-     * @apiParam {Number} [page] 页码，默认 1
-     * @apiParam {Number} [per_page] 每页数量，默认 10
-     * @apiParam {Number} [id] 角色组 ID，按 ID 筛选
-     * @apiParam {String} [name] 角色组名称，支持包含匹配
-     * @apiParam {Number} [status] 角色组状态，可选 1 正常、2 隐藏、3 禁用
-     * @apiParam {String} [order_by] 排序字段，多个字段用逗号分隔
-     * @apiParam {String} [order_by_direction] 排序方向，可选 asc 或 desc，默认 desc
+     * @apiQuery {Number} [page] 页码，默认 1
+     * @apiQuery {Number} [per_page] 每页数量，默认 10
+     * @apiQuery {Number} [id] 角色组 ID，按 ID 筛选
+     * @apiQuery {String} [name] 角色组名称，支持包含匹配
+     * @apiQuery {Number} [status] 角色组状态，可选 1 正常、2 隐藏、3 禁用
+     * @apiQuery {String} [order_by] 排序字段，多个字段用逗号分隔
+     * @apiQuery {String} [order_by_direction] 排序方向，可选 asc 或 desc，默认 desc
      * @apiSuccess {Object[]} data.list 当前页的角色组列表
      * @apiSuccess {Number} data.page 当前页码，从 1 开始
      * @apiSuccess {Number} data.per_page 每页记录数
@@ -59,7 +59,7 @@ final class GroupController extends AbstractController
      * @apiName  getGroup
      * @apiGroup ZeroOne API > 权限管理 > 角色组
      * @apiUse   AdminAuth
-     * @apiParam {Number} id 角色组 ID
+     * @apiQuery {Number} id 角色组 ID
      * @apiSuccess {Number} data.id 角色组 ID
      * @apiSuccess {Number} data.pid 上级角色组 ID
      * @apiSuccess {String} data.name 角色组名称
@@ -81,10 +81,10 @@ final class GroupController extends AbstractController
      * @apiName  createGroup
      * @apiGroup ZeroOne API > 权限管理 > 角色组
      * @apiUse   AdminAuth
-     * @apiParam {Number} pid 上级角色组 ID，必须指向已存在的角色组
-     * @apiParam {String} name 角色组名称
-     * @apiParam {String} rules 已授权的菜单规则 ID，多个 ID 使用英文逗号分隔
-     * @apiParam {Number} status 角色组状态，可选 1 正常或 2 隐藏
+     * @apiBody {Number} pid 上级角色组 ID，必须指向已存在的角色组
+     * @apiBody {String} name 角色组名称
+     * @apiBody {String} rules 已授权的菜单规则 ID，多个 ID 使用英文逗号分隔
+     * @apiBody {Number} status 角色组状态，可选 1 正常或 2 隐藏
      * @apiSuccess {Object} data EmptyData
      */
     #[Scene('create')]
@@ -104,11 +104,11 @@ final class GroupController extends AbstractController
      * @apiName  updateGroup
      * @apiGroup ZeroOne API > 权限管理 > 角色组
      * @apiUse   AdminAuth
-     * @apiParam {Number} id 待修改的角色组 ID
-     * @apiParam {Number} pid 上级角色组 ID，必须指向已存在的角色组
-     * @apiParam {String} name 角色组名称
-     * @apiParam {String} rules 已授权的菜单规则 ID，多个 ID 使用英文逗号分隔
-     * @apiParam {Number} status 角色组状态，可选 1 正常或 2 隐藏
+     * @apiBody {Number} id 待修改的角色组 ID
+     * @apiBody {Number} pid 上级角色组 ID，必须指向已存在的角色组
+     * @apiBody {String} name 角色组名称
+     * @apiBody {String} rules 已授权的菜单规则 ID，多个 ID 使用英文逗号分隔
+     * @apiBody {Number} status 角色组状态，可选 1 正常或 2 隐藏
      * @apiSuccess {Object} data EmptyData
      */
     #[Scene('update')]
@@ -130,7 +130,7 @@ final class GroupController extends AbstractController
      * @apiName  deleteGroup
      * @apiGroup ZeroOne API > 权限管理 > 角色组
      * @apiUse   AdminAuth
-     * @apiParam {Number} id 待删除的角色组 ID
+     * @apiQuery {Number} id 待删除的角色组 ID
      * @apiSuccess {Object} data EmptyData
      */
     #[Scene('delete')]
@@ -165,7 +165,7 @@ final class GroupController extends AbstractController
      * @apiName  getGroupMenuIds
      * @apiGroup ZeroOne API > 权限管理 > 角色组
      * @apiUse   AdminAuth
-     * @apiParam {Number} id 角色组 ID
+     * @apiQuery {Number} id 角色组 ID
      * @apiSuccess {Object} data MenuIds
      */
     #[Scene('getAdminMenuIds')]

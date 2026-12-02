@@ -226,15 +226,6 @@
         },
         "parameters": [
           {
-            "name": "id",
-            "description": "操作日志 ID，必须大于 0",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            },
-            "in": "query"
-          },
-          {
             "name": "X-Access-Token",
             "description": "管理员登录或刷新凭证接口返回的 access_token",
             "required": true,
@@ -251,6 +242,15 @@
               "type": "string"
             },
             "in": "header"
+          },
+          {
+            "name": "id",
+            "description": "操作日志 ID，必须大于 0",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
           },
           {
             "name": "signature",
@@ -313,6 +313,24 @@
         },
         "parameters": [
           {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
             "name": "page",
             "description": "页码，从 1 开始，默认 1",
             "required": false,
@@ -356,24 +374,6 @@
               "type": "string"
             },
             "in": "query"
-          },
-          {
-            "name": "X-Access-Token",
-            "description": "管理员登录或刷新凭证接口返回的 access_token",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "in": "header"
-          },
-          {
-            "name": "app_key",
-            "description": "通过 GET /oauth/certificate 获取的 app_key",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "in": "header"
           },
           {
             "name": "signature",
@@ -581,6 +581,15 @@
             "in": "header"
           },
           {
+            "name": "id",
+            "description": "待删除的管理员 ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          },
+          {
             "name": "signature",
             "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
             "required": true,
@@ -660,15 +669,6 @@
         },
         "parameters": [
           {
-            "name": "id",
-            "description": "管理员 ID",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            },
-            "in": "query"
-          },
-          {
             "name": "X-Access-Token",
             "description": "管理员登录或刷新凭证接口返回的 access_token",
             "required": true,
@@ -685,6 +685,15 @@
               "type": "string"
             },
             "in": "header"
+          },
+          {
+            "name": "id",
+            "description": "管理员 ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
           },
           {
             "name": "signature",
@@ -746,6 +755,24 @@
           }
         },
         "parameters": [
+          {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
           {
             "name": "page",
             "description": "页码，从 1 开始，默认 1",
@@ -844,24 +871,6 @@
               "type": "string"
             },
             "in": "query"
-          },
-          {
-            "name": "X-Access-Token",
-            "description": "管理员登录或刷新凭证接口返回的 access_token",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "in": "header"
-          },
-          {
-            "name": "app_key",
-            "description": "通过 GET /oauth/certificate 获取的 app_key",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "in": "header"
           },
           {
             "name": "signature",
@@ -1099,10 +1108,6 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "id": {
-                    "type": "integer",
-                    "description": "新建时可不传，修改时填写待修改的权限规则 ID"
-                  },
                   "pid": {
                     "type": "integer",
                     "description": "父级规则 ID，顶级规则使用 0"
@@ -1161,7 +1166,6 @@
                   }
                 },
                 "required": [
-                  "id",
                   "pid",
                   "type",
                   "name",
@@ -1239,6 +1243,15 @@
               "type": "string"
             },
             "in": "header"
+          },
+          {
+            "name": "id",
+            "description": "待删除的权限规则 ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
           },
           {
             "name": "signature",
@@ -1320,15 +1333,6 @@
         },
         "parameters": [
           {
-            "name": "id",
-            "description": "权限规则 ID",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            },
-            "in": "query"
-          },
-          {
             "name": "X-Access-Token",
             "description": "管理员登录或刷新凭证接口返回的 access_token",
             "required": true,
@@ -1345,6 +1349,15 @@
               "type": "string"
             },
             "in": "header"
+          },
+          {
+            "name": "id",
+            "description": "权限规则 ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
           },
           {
             "name": "signature",
@@ -1485,6 +1498,24 @@
         },
         "parameters": [
           {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
             "name": "id",
             "description": "按权限规则 ID 筛选",
             "required": false,
@@ -1510,24 +1541,6 @@
               "type": "string"
             },
             "in": "query"
-          },
-          {
-            "name": "X-Access-Token",
-            "description": "管理员登录或刷新凭证接口返回的 access_token",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "in": "header"
-          },
-          {
-            "name": "app_key",
-            "description": "通过 GET /oauth/certificate 获取的 app_key",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "in": "header"
           },
           {
             "name": "signature",
@@ -1887,6 +1900,15 @@
             "in": "header"
           },
           {
+            "name": "id",
+            "description": "待删除的角色组 ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
+          },
+          {
             "name": "signature",
             "description": "对请求参数排序后使用 app_secret 执行 HMAC-SHA256 得到的十六进制摘要",
             "required": true,
@@ -1966,15 +1988,6 @@
         },
         "parameters": [
           {
-            "name": "id",
-            "description": "角色组 ID",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            },
-            "in": "query"
-          },
-          {
             "name": "X-Access-Token",
             "description": "管理员登录或刷新凭证接口返回的 access_token",
             "required": true,
@@ -1991,6 +2004,15 @@
               "type": "string"
             },
             "in": "header"
+          },
+          {
+            "name": "id",
+            "description": "角色组 ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
           },
           {
             "name": "signature",
@@ -2053,15 +2075,6 @@
         },
         "parameters": [
           {
-            "name": "id",
-            "description": "角色组 ID",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            },
-            "in": "query"
-          },
-          {
             "name": "X-Access-Token",
             "description": "管理员登录或刷新凭证接口返回的 access_token",
             "required": true,
@@ -2078,6 +2091,15 @@
               "type": "string"
             },
             "in": "header"
+          },
+          {
+            "name": "id",
+            "description": "角色组 ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query"
           },
           {
             "name": "signature",
@@ -2218,6 +2240,24 @@
         },
         "parameters": [
           {
+            "name": "X-Access-Token",
+            "description": "管理员登录或刷新凭证接口返回的 access_token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
+            "name": "app_key",
+            "description": "通过 GET /oauth/certificate 获取的 app_key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "in": "header"
+          },
+          {
             "name": "page",
             "description": "页码，默认 1",
             "required": false,
@@ -2279,24 +2319,6 @@
               "type": "string"
             },
             "in": "query"
-          },
-          {
-            "name": "X-Access-Token",
-            "description": "管理员登录或刷新凭证接口返回的 access_token",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "in": "header"
-          },
-          {
-            "name": "app_key",
-            "description": "通过 GET /oauth/certificate 获取的 app_key",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "in": "header"
           },
           {
             "name": "signature",

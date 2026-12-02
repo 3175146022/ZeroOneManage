@@ -185,6 +185,9 @@ for file_path in FILES:
             else:
                 lines.append(f'@apiSuccess {{Object}} data {reference}')
 
+        # Body fields use apidoc's dedicated parser. It does not URL-validate them.
+        if method in ('post', 'put', 'patch'):
+            lines = [line.replace('@apiParam {', '@apiBody {', 1) if line.startswith('@apiParam {') else line for line in lines]
         replacement = '    /**\n' + '\n'.join(f'     * {line}' for line in lines) + '\n     */'
         source = source[:start] + replacement + source[end:]
     file_path.write_text(source)

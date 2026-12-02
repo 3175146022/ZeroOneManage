@@ -31,11 +31,11 @@ final class AdminOpLogController extends AbstractController
      * @apiName  listOperationLogs
      * @apiGroup ZeroOne API > 权限管理 > 操作日志
      * @apiUse   AdminAuth
-     * @apiParam {Number} [page] 页码，从 1 开始，默认 1
-     * @apiParam {Number} [per_page] 每页记录数，默认 10
-     * @apiParam {Number} [id] 按操作日志 ID 精确筛选
-     * @apiParam {String} [order_by] 排序字段，多个字段用逗号分隔
-     * @apiParam {String} [order_by_direction] 排序方向，可选 asc 或 desc，默认 desc
+     * @apiQuery {Number} [page] 页码，从 1 开始，默认 1
+     * @apiQuery {Number} [per_page] 每页记录数，默认 10
+     * @apiQuery {Number} [id] 按操作日志 ID 精确筛选
+     * @apiQuery {String} [order_by] 排序字段，多个字段用逗号分隔
+     * @apiQuery {String} [order_by_direction] 排序方向，可选 asc 或 desc，默认 desc
      * @apiSuccess {Object[]} data.list 当前页的操作日志列表
      * @apiSuccess {Number} data.page 当前页码，从 1 开始
      * @apiSuccess {Number} data.per_page 每页记录数
@@ -56,7 +56,7 @@ final class AdminOpLogController extends AbstractController
      * @apiName  getOperationLog
      * @apiGroup ZeroOne API > 权限管理 > 操作日志
      * @apiUse   AdminAuth
-     * @apiParam {Number} id 操作日志 ID，必须大于 0
+     * @apiQuery {Number} id 操作日志 ID，必须大于 0
      * @apiSuccess {Number} data.id 操作日志 ID
      * @apiSuccess {String} data.username 执行操作的管理员账号
      * @apiSuccess {String} data.method HTTP 请求方法，例如 GET 或 POST

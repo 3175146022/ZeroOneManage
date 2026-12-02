@@ -7,7 +7,7 @@ const apiDataPath = path.join(projectRoot, 'docs', 'api_data.json');
 const openApiPath = path.join(projectRoot, 'docs', 'openapi.json');
 
 const result = apidoc.createDoc({
-    src: path.join(projectRoot, 'app', 'Http'),
+    src: [path.join(projectRoot, 'app', 'Http')],
     config: path.join(projectRoot, 'apidoc.json'),
     dest: path.dirname(apiDataPath),
     writeJson: true,
@@ -40,14 +40,23 @@ function toOpenApi(apidocResult) {
             tags: [group],
             responses: {},
         };
-        const parameters = fields(api.parameter);
+        const parameters = [...fields(api.parameter), ...fields(api.query)];
+        const bodyFields = (api.body || []).map(field => ({
+            name: field.field.split('.').at(-1),
+            description: stripHtml(field.description || ''),
+            required: !field.optional,
+            schema: {type: openApiType(field.type)},
+        }));
         const headers = fields(api.header);
         const headerParameters = headers.filter(field => !['signature', 'timestamp'].includes(field.name));
-        const queryParameters = headers.filter(field => ['signature', 'timestamp'].includes(field.name));
+        const queryParameters = [
+            ...fields(api.query).map(field => ({...field, in: 'query'})),
+            ...headers.filter(field => ['signature', 'timestamp'].includes(field.name)).map(field => ({...field, in: 'query'})),
+        ];
 
         if (api.type.toLowerCase() === 'get' || api.type.toLowerCase() === 'delete') {
             operation.parameters = [
-                ...parameters.map(field => ({...field, in: 'query'})),
+                ...fields(api.parameter).map(field => ({...field, in: 'query'})),
                 ...headerParameters.map(field => ({...field, in: 'header'})),
                 ...queryParameters.map(field => ({...field, in: 'query'})),
             ];
@@ -56,10 +65,10 @@ function toOpenApi(apidocResult) {
                 ...headerParameters.map(field => ({...field, in: 'header'})),
                 ...queryParameters.map(field => ({...field, in: 'query'})),
             ];
-            if (parameters.length) {
+            if (parameters.length || bodyFields.length) {
                 operation.requestBody = {
                     required: true,
-                    content: {'application/json': {schema: objectSchema(parameters)}},
+                    content: {'application/json': {schema: objectSchema([...parameters, ...bodyFields])}},
                 };
             }
         }
@@ -87,7 +96,8 @@ function toOpenApi(apidocResult) {
 }
 
 function fields(section) {
-    return Object.values(section?.fields || {}).flat().map(field => ({
+    const sourceFields = Array.isArray(section) ? section : Object.values(section?.fields || {}).flat();
+    return sourceFields.map(field => ({
         name: field.field.split('.').at(-1),
         description: stripHtml(field.description || ''),
         required: !field.optional,

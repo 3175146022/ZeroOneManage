@@ -32,9 +32,9 @@ final class RuleController extends AbstractController
      * @apiName  listRules
      * @apiGroup ZeroOne API > 权限管理 > 菜单规则
      * @apiUse   AdminAuth
-     * @apiParam {Number} [id] 按权限规则 ID 筛选
-     * @apiParam {Number} [status] 规则状态，可选 1 正常或 2 隐藏
-     * @apiParam {String} [order_by_direction] 排序方向，可选 asc 或 desc，默认 desc
+     * @apiQuery {Number} [id] 按权限规则 ID 筛选
+     * @apiQuery {Number} [status] 规则状态，可选 1 正常或 2 隐藏
+     * @apiQuery {String} [order_by_direction] 排序方向，可选 asc 或 desc，默认 desc
      * @apiSuccess {Object} data Rules
      */
     #[Permission('permission:rule:index')]
@@ -52,7 +52,7 @@ final class RuleController extends AbstractController
      * @apiName  getRule
      * @apiGroup ZeroOne API > 权限管理 > 菜单规则
      * @apiUse   AdminAuth
-     * @apiParam {Number} id 权限规则 ID
+     * @apiQuery {Number} id 权限规则 ID
      * @apiSuccess {Number} data.id 菜单规则 ID
      * @apiSuccess {Number} data.pid 父级规则 ID，0 表示顶级
      * @apiSuccess {Number} data.type 规则类型，1 目录，2 菜单，3 权限
@@ -85,21 +85,20 @@ final class RuleController extends AbstractController
      * @apiGroup       ZeroOne API > 权限管理 > 菜单规则
      * @apiDescription 目录需要 route_path 和 icon，菜单还需要 route_name 与 component，权限规则需要 perm。
      * @apiUse         AdminAuth
-     * @apiParam {Number} id 新建时可不传，修改时填写待修改的权限规则 ID
-     * @apiParam {Number} pid 父级规则 ID，顶级规则使用 0
-     * @apiParam {Number} type 规则类型，1 目录、2 菜单、3 权限
-     * @apiParam {String} name 目录、菜单或权限规则名称，最多 100 个字符
-     * @apiParam {String} route_name 前端路由名称，菜单类型必填
-     * @apiParam {String} route_path 前端路由路径，目录和菜单类型必填
-     * @apiParam {String} component 前端页面组件标识或路径，菜单类型必填
-     * @apiParam {String} icon 菜单图标标识，目录和菜单类型必填
-     * @apiParam {String} perm 权限标识，权限类型必填，例如 permission:admin:index
-     * @apiParam {String} redirect 目录的重定向目标，可选
-     * @apiParam {String} remark 规则备注，可选
-     * @apiParam {Number} weight 规则排序权重，数值越大越靠前
-     * @apiParam {Number} status 规则状态，可选 1 正常或 2 隐藏
-     * @apiParam {Number} always_show 是否始终显示目录，可选 1 是、2 否，权限类型不适用
-     * @apiParam {Number} keep_alive 是否缓存菜单页面，可选 1 是、2 否，仅菜单类型适用
+     * @apiBody {Number} pid 父级规则 ID，顶级规则使用 0
+     * @apiBody {Number} type 规则类型，1 目录、2 菜单、3 权限
+     * @apiBody {String} name 目录、菜单或权限规则名称，最多 100 个字符
+     * @apiBody {String} route_name 前端路由名称，菜单类型必填
+     * @apiBody {String} route_path 前端路由路径，目录和菜单类型必填
+     * @apiBody {String} component 前端页面组件标识或路径，菜单类型必填
+     * @apiBody {String} icon 菜单图标标识，目录和菜单类型必填
+     * @apiBody {String} perm 权限标识，权限类型必填，例如 permission:admin:index
+     * @apiBody {String} redirect 目录的重定向目标，可选
+     * @apiBody {String} remark 规则备注，可选
+     * @apiBody {Number} weight 规则排序权重，数值越大越靠前
+     * @apiBody {Number} status 规则状态，可选 1 正常或 2 隐藏
+     * @apiBody {Number} always_show 是否始终显示目录，可选 1 是、2 否，权限类型不适用
+     * @apiBody {Number} keep_alive 是否缓存菜单页面，可选 1 是、2 否，仅菜单类型适用
      * @apiSuccess {Object} data EmptyData
      */
     #[Scene('create')]
@@ -120,22 +119,21 @@ final class RuleController extends AbstractController
      * @apiGroup       ZeroOne API > 权限管理 > 菜单规则
      * @apiDescription 目录需要 route_path 和 icon。菜单还需要 route_name 与 component。权限规则需要 perm。
      * @apiUse         AdminAuth
-     * @apiParam {Number} id 待修改的权限规则 ID
-     * @apiParam {Number} id 待修改的权限规则 ID
-     * @apiParam {Number} pid 父级规则 ID，顶级规则使用 0
-     * @apiParam {Number} type 规则类型，1 目录、2 菜单、3 权限
-     * @apiParam {String} name 目录、菜单或权限规则名称，最多 100 个字符
-     * @apiParam {String} route_name 前端路由名称，菜单类型必填
-     * @apiParam {String} route_path 前端路由路径，目录和菜单类型必填
-     * @apiParam {String} component 前端页面组件标识或路径，菜单类型必填
-     * @apiParam {String} icon 菜单图标标识，目录和菜单类型必填
-     * @apiParam {String} perm 权限标识，权限类型必填，例如 permission:admin:index
-     * @apiParam {String} redirect 目录的重定向目标，可选
-     * @apiParam {String} remark 规则备注，可选
-     * @apiParam {Number} weight 规则排序权重，数值越大越靠前
-     * @apiParam {Number} status 规则状态，可选 1 正常或 2 隐藏
-     * @apiParam {Number} always_show 是否始终显示目录，可选 1 是、2 否，权限类型不适用
-     * @apiParam {Number} keep_alive 是否缓存菜单页面，可选 1 是、2 否，仅菜单类型适用
+     * @apiBody {Number} id 待修改的权限规则 ID
+     * @apiBody {Number} pid 父级规则 ID，顶级规则使用 0
+     * @apiBody {Number} type 规则类型，1 目录、2 菜单、3 权限
+     * @apiBody {String} name 目录、菜单或权限规则名称，最多 100 个字符
+     * @apiBody {String} route_name 前端路由名称，菜单类型必填
+     * @apiBody {String} route_path 前端路由路径，目录和菜单类型必填
+     * @apiBody {String} component 前端页面组件标识或路径，菜单类型必填
+     * @apiBody {String} icon 菜单图标标识，目录和菜单类型必填
+     * @apiBody {String} perm 权限标识，权限类型必填，例如 permission:admin:index
+     * @apiBody {String} redirect 目录的重定向目标，可选
+     * @apiBody {String} remark 规则备注，可选
+     * @apiBody {Number} weight 规则排序权重，数值越大越靠前
+     * @apiBody {Number} status 规则状态，可选 1 正常或 2 隐藏
+     * @apiBody {Number} always_show 是否始终显示目录，可选 1 是、2 否，权限类型不适用
+     * @apiBody {Number} keep_alive 是否缓存菜单页面，可选 1 是、2 否，仅菜单类型适用
      * @apiSuccess {Object} data EmptyData
      */
     #[Scene('update')]
@@ -157,7 +155,7 @@ final class RuleController extends AbstractController
      * @apiName  deleteRule
      * @apiGroup ZeroOne API > 权限管理 > 菜单规则
      * @apiUse   AdminAuth
-     * @apiParam {Number} id 待删除的权限规则 ID
+     * @apiQuery {Number} id 待删除的权限规则 ID
      * @apiSuccess {Object} data EmptyData
      */
     #[Scene('delete')]

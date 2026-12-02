@@ -45,10 +45,10 @@ final class LoginController extends AbstractController
      * @apiName  login
      * @apiGroup ZeroOne API > 认证
      * @apiUse   PublicAuth
-     * @apiParam {String} username 管理员登录账号
-     * @apiParam {String} password 管理员登录密码
-     * @apiParam {String} captcha 用户提交的图形验证码文本
-     * @apiParam {String} captcha_key 获取验证码时返回的验证码标识 data.key
+     * @apiBody {String} username 管理员登录账号
+     * @apiBody {String} password 管理员登录密码
+     * @apiBody {String} captcha 用户提交的图形验证码文本
+     * @apiBody {String} captcha_key 获取验证码时返回的验证码标识 data.key
      * @apiSuccess {String} data.access_token 用于 X-Access-Token 请求头
      * @apiSuccess {String} data.refresh_token 用于刷新会话
      */
@@ -88,7 +88,7 @@ final class LoginController extends AbstractController
      * @apiGroup       ZeroOne API > 认证
      * @apiDescription 同时在 X-Access-Token 请求头中提交当前访问令牌。
      * @apiUse         AdminAuth
-     * @apiParam {String} refresh_token 登录或上次刷新时返回的刷新令牌
+     * @apiBody {String} refresh_token 登录或上次刷新时返回的刷新令牌
      * @apiSuccess {String} data.access_token 用于 X-Access-Token 请求头
      * @apiSuccess {String} data.refresh_token 用于刷新会话
      */

@@ -35,17 +35,17 @@ final class AdminController extends AbstractController
      * @apiName  listAdmins
      * @apiGroup ZeroOne API > 权限管理 > 管理员
      * @apiUse   AdminAuth
-     * @apiParam {Number} [page] 页码，从 1 开始，默认 1
-     * @apiParam {Number} [per_page] 每页记录数，默认 10
-     * @apiParam {Number} [id] 管理员 ID，按 ID 筛选
-     * @apiParam {String} [username] 登录账号，支持包含匹配
-     * @apiParam {String} [nickname] 显示昵称，支持包含匹配
-     * @apiParam {String} [mobile] 手机号码，按完整号码筛选
-     * @apiParam {String} [email] 电子邮箱，按完整邮箱筛选
-     * @apiParam {Number} [status] 账号状态，可选 1 正常、2 隐藏、3 禁用
-     * @apiParam {Number} [group] 传入 1 时在列表中附带管理员所属的完整角色组信息
-     * @apiParam {String} [order_by] 排序字段，多个字段用逗号分隔
-     * @apiParam {String} [order_by_direction] 排序方向，可选 asc 或 desc，默认 desc
+     * @apiQuery {Number} [page] 页码，从 1 开始，默认 1
+     * @apiQuery {Number} [per_page] 每页记录数，默认 10
+     * @apiQuery {Number} [id] 管理员 ID，按 ID 筛选
+     * @apiQuery {String} [username] 登录账号，支持包含匹配
+     * @apiQuery {String} [nickname] 显示昵称，支持包含匹配
+     * @apiQuery {String} [mobile] 手机号码，按完整号码筛选
+     * @apiQuery {String} [email] 电子邮箱，按完整邮箱筛选
+     * @apiQuery {Number} [status] 账号状态，可选 1 正常、2 隐藏、3 禁用
+     * @apiQuery {Number} [group] 传入 1 时在列表中附带管理员所属的完整角色组信息
+     * @apiQuery {String} [order_by] 排序字段，多个字段用逗号分隔
+     * @apiQuery {String} [order_by_direction] 排序方向，可选 asc 或 desc，默认 desc
      * @apiSuccess {Object[]} data.list 当前页的管理员列表
      * @apiSuccess {Number} data.page 当前页码，从 1 开始
      * @apiSuccess {Number} data.per_page 每页记录数
@@ -68,13 +68,13 @@ final class AdminController extends AbstractController
      * @apiName  createAdmin
      * @apiGroup ZeroOne API > 权限管理 > 管理员
      * @apiUse   AdminAuth
-     * @apiParam {Object[]} group_ids 管理员所属角色组 ID 列表，至少提交空数组
-     * @apiParam {String} username 登录账号，3 至 30 位字母、数字或下划线
-     * @apiParam {String} nickname 管理员显示昵称
-     * @apiParam {String} mobile 手机号码，可选，须为有效中国大陆手机号
-     * @apiParam {String} email 电子邮箱，可选，须为有效邮箱地址
-     * @apiParam {String} password 登录密码
-     * @apiParam {Number} status 账号状态，可选 1 正常或 2 隐藏
+     * @apiBody {Object[]} group_ids 管理员所属角色组 ID 列表，至少提交空数组
+     * @apiBody {String} username 登录账号，3 至 30 位字母、数字或下划线
+     * @apiBody {String} nickname 管理员显示昵称
+     * @apiBody {String} mobile 手机号码，可选，须为有效中国大陆手机号
+     * @apiBody {String} email 电子邮箱，可选，须为有效邮箱地址
+     * @apiBody {String} password 登录密码
+     * @apiBody {Number} status 账号状态，可选 1 正常或 2 隐藏
      * @apiSuccess {Object} data EmptyData
      */
     #[Scene('create')]
@@ -94,7 +94,7 @@ final class AdminController extends AbstractController
      * @apiName  getAdmin
      * @apiGroup ZeroOne API > 权限管理 > 管理员
      * @apiUse   AdminAuth
-     * @apiParam {Number} id 管理员 ID
+     * @apiQuery {Number} id 管理员 ID
      * @apiSuccess {Number} data.id 管理员 ID
      * @apiSuccess {String} data.username 登录账号
      * @apiSuccess {String} data.nickname 显示昵称
@@ -121,14 +121,14 @@ final class AdminController extends AbstractController
      * @apiGroup       ZeroOne API > 权限管理 > 管理员
      * @apiDescription 请提交完整的 group_ids 列表。省略时服务按空列表处理角色组。password 可省略。
      * @apiUse         AdminAuth
-     * @apiParam {Number} id 待修改的管理员 ID
-     * @apiParam {Object[]} group_ids 管理员所属角色组 ID 列表，提交完整列表，空数组表示移除所有角色组
-     * @apiParam {String} username 登录账号，3 至 30 位字母、数字或下划线
-     * @apiParam {String} nickname 管理员显示昵称
-     * @apiParam {String} mobile 手机号码，可选，须为有效中国大陆手机号
-     * @apiParam {String} email 电子邮箱，可选，须为有效邮箱地址
-     * @apiParam {String} password 登录密码，可选，省略或为空时保留原密码
-     * @apiParam {Number} status 账号状态，可选 1 正常或 2 隐藏
+     * @apiBody {Number} id 待修改的管理员 ID
+     * @apiBody {Object[]} group_ids 管理员所属角色组 ID 列表，提交完整列表，空数组表示移除所有角色组
+     * @apiBody {String} username 登录账号，3 至 30 位字母、数字或下划线
+     * @apiBody {String} nickname 管理员显示昵称
+     * @apiBody {String} mobile 手机号码，可选，须为有效中国大陆手机号
+     * @apiBody {String} email 电子邮箱，可选，须为有效邮箱地址
+     * @apiBody {String} password 登录密码，可选，省略或为空时保留原密码
+     * @apiBody {Number} status 账号状态，可选 1 正常或 2 隐藏
      * @apiSuccess {Object} data EmptyData
      */
     #[Scene('update')]
@@ -149,7 +149,7 @@ final class AdminController extends AbstractController
      * @apiName  deleteAdmin
      * @apiGroup ZeroOne API > 权限管理 > 管理员
      * @apiUse   AdminAuth
-     * @apiParam {Number} id 待删除的管理员 ID
+     * @apiQuery {Number} id 待删除的管理员 ID
      * @apiSuccess {Object} data EmptyData
      */
     #[Scene('delete')]
